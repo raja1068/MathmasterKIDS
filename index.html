@@ -565,7 +565,7 @@
           feedback.className = `feedback${tone ? ` ${tone}` : ""}`;
         }
 
-        function newQuestion() {
+        function newQuestion(focusAnswer = false) {
           const chosenOperation = operationSelect.value === "mixed"
             ? Object.keys(operators)[random(Object.keys(operators).length - 1)]
             : operationSelect.value;
@@ -583,7 +583,7 @@
           submitButton.disabled = false;
           submitButton.textContent = "Check it!";
           locked = false;
-          answerInput.focus();
+          if (focusAnswer) answerInput.focus();
         }
 
         function finishRound() {
@@ -607,12 +607,12 @@
               progressCount.textContent = "0 / 10";
               progressBar.style.width = "0%";
               progressTrack.setAttribute("aria-valuenow", "0");
-              newQuestion();
+              newQuestion(true);
               setFeedback("You can do it! Type your answer above.");
             } else if (questionNumber >= totalQuestions) {
               finishRound();
             } else {
-              newQuestion();
+              newQuestion(true);
               setFeedback("Keep going - you're doing great!");
             }
             return;
