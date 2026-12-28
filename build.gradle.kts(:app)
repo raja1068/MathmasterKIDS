@@ -1,0 +1,61 @@
+import java.util.Properties
+
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace = "com.bigcat.mathmasterkids"
+    compileSdk = 37
+
+    signingConfigs {
+        create("release") {
+            val properties = Properties()
+            val propertiesFile = rootProject.file("local.properties")
+            if (propertiesFile.exists()) {
+                propertiesFile.inputStream().use { properties.load(it) }
+                storeFile = properties.getProperty("signing.storeFile")?.let { file(it) }
+                storePassword = properties.getProperty("signing.storePassword")
+                keyAlias = properties.getProperty("signing.keyAlias")
+                keyPassword = properties.getProperty("signing.keyPassword")
+            }
+        }
+    }
+
+    defaultConfig {
+        applicationId = "com.bigcat.mathmasterkids"
+        minSdk = 24
+        targetSdk = 37
+        versionCode = 15
+        versionName = "15.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.material)
+    implementation(libs.play.services.ads)
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.junit)
+}
